@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Demandez l’accès au CV de Youssef El Hssaini.">
+  <meta name="description" content="CV de Youssef El Hssaini, responsable de station de conditionnement.">
   <meta name="theme-color" content="#12352f">
-  <title>Demander le CV — Youssef El Hssaini</title>
+  <title>Youssef EL HSSAINI — Responsable station de conditionnement</title>
   <style>
     :root {
       --forest:#12352f; --forest-deep:#0b2722; --forest-light:#1b4b42;
@@ -21,33 +21,43 @@
     .brand-mark { display:grid; width:38px; height:38px; place-items:center; border:1px solid rgba(255,255,255,.22); border-radius:50%; color:var(--gold); font-family:Georgia,serif; }
     .nav-actions { display:flex; align-items:center; gap:10px; }
     .nav-link,.nav-cta,.button { display:inline-flex; min-height:44px; align-items:center; justify-content:center; padding:9px 15px; border:1px solid rgba(214,173,99,.65); border-radius:6px; background:transparent; color:var(--gold); font:700 .93rem "Segoe UI",Arial,sans-serif; cursor:pointer; }
-    .nav-cta,.button { border-color:var(--gold); background:var(--gold); color:var(--forest-deep); }
-    .access-card { width:min(620px,calc(100% - 40px)); margin:72px auto; padding:clamp(28px,6vw,52px); border:1px solid var(--line); background:var(--paper); box-shadow:0 20px 55px rgba(16,42,37,.1); }
-    .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 14px; color:var(--forest-light); font-size:.78rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
-    .eyebrow::before { width:34px; height:2px; background:var(--gold); content:""; }
-    h1 { margin:0; color:var(--forest); font:500 clamp(2rem,5vw,3.2rem)/1.05 Georgia,serif; letter-spacing:-.035em; }
-    .intro { margin:16px 0 26px; color:var(--muted); }
-    .login-form { display:grid; gap:16px; }
+    .nav-cta,.button-primary { border-color:var(--gold); background:var(--gold); color:var(--forest-deep); }
+    .resume { width:min(1120px,calc(100% - 40px)); margin:40px auto; overflow:hidden; border:1px solid rgba(18,53,47,.08); background:var(--paper); box-shadow:0 24px 70px rgba(16,42,37,.12); }
+    .resume-image { display:block; width:100%; height:auto; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; }
+    .dialog { width:min(480px,calc(100% - 28px)); max-height:calc(100% - 40px); padding:0; border:1px solid var(--line); background:var(--paper); color:var(--ink); box-shadow:0 24px 80px rgba(11,39,34,.3); }
+    .dialog::backdrop { background:rgba(11,39,34,.72); backdrop-filter:blur(3px); }
+    .dialog-content { padding:clamp(24px,5vw,38px); }
+    .dialog-header { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; margin:0 0 12px; color:var(--forest-light); font-size:.78rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+    .eyebrow::before { width:30px; height:2px; background:var(--gold); content:""; }
+    h1 { margin:0; color:var(--forest); font:500 clamp(1.8rem,5vw,2.5rem)/1.08 Georgia,serif; }
+    .close-button { display:grid; width:38px; height:38px; flex:0 0 38px; place-items:center; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--forest); font-size:1.25rem; cursor:pointer; }
+    .intro { margin:14px 0 22px; color:var(--muted); }
+    .login-form { display:grid; gap:15px; }
     label { display:grid; gap:6px; color:var(--forest); font-weight:700; }
     input { width:100%; min-height:46px; padding:10px 12px; border:1px solid #cbd6cf; border-radius:5px; background:#fff; color:var(--ink); font:inherit; }
     input:focus { outline:2px solid var(--gold); outline-offset:2px; }
-    .button { width:100%; margin-top:4px; }
+    .button { width:100%; margin-top:3px; }
     .button:disabled { cursor:not-allowed; opacity:.65; }
-    .status { min-height:1.6em; margin:16px 0 0; color:var(--muted); font-size:.92rem; }
+    .status { min-height:1.6em; margin:14px 0 0; color:var(--muted); font-size:.9rem; }
     .status[data-kind="error"] { color:#9d2e25; }
     .status[data-kind="success"] { color:var(--forest-light); }
-    .cv-panel { margin-top:24px; }
-    .cv-panel img { display:block; width:100%; height:auto; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; }
-    .logout-button { width:auto; margin:0 0 16px; padding-inline:16px; background:transparent; color:var(--forest); border-color:var(--line); }
+    .public-note { margin:14px 0 0; color:var(--muted); font-size:.82rem; }
     [hidden] { display:none !important; }
     @media (max-width:760px) {
       .nav { width:calc(100% - 28px); min-height:64px; }
       .brand span:last-child { display:none; }
-      .access-card { width:calc(100% - 28px); margin:36px auto; }
+      .resume { width:calc(100% - 20px); margin:10px auto; }
     }
     @media (max-width:420px) {
       .nav-link { display:none; }
       .nav-cta { padding-inline:11px; }
+    }
+    @media print {
+      @page { size:A4; margin:8mm; }
+      body { background:#fff; }
+      .topbar,.dialog { display:none !important; }
+      .resume { width:100%; margin:0; border:0; box-shadow:none; }
     }
   </style>
 </head>
@@ -59,48 +69,50 @@
       </a>
       <div class="nav-actions">
         <a class="nav-link" href="https://elhssainiyoussef-boop.github.io/portfolio/">Portfolio</a>
-        <a class="nav-cta" href="#demander-cv">Demander le CV</a>
+        <button class="nav-cta" id="open-login" type="button">Demander le CV</button>
       </div>
     </nav>
   </header>
-  <main class="access-card" id="demander-cv">
-    <p class="eyebrow">Accès privé</p>
-    <h1>Demander le CV</h1>
-    <p class="intro">Connectez-vous avec l’adresse e-mail et le mot de passe qui vous ont été attribués pour consulter le CV.</p>
-    <form class="login-form" id="login-form">
-      <label for="email">Adresse e-mail
-        <input id="email" name="email" type="email" autocomplete="username" required>
-      </label>
-      <label for="password">Mot de passe
-        <input id="password" name="password" type="password" autocomplete="current-password" required>
-      </label>
-      <button class="button" id="login-button" type="submit">Se connecter</button>
-    </form>
-    <p class="status" id="status" role="status" aria-live="polite"></p>
-    <section class="cv-panel" id="cv-panel" aria-label="CV" hidden>
-      <button class="button logout-button" id="logout-button" type="button">Se déconnecter</button>
-      <img id="cv-image" alt="CV de Youssef El Hssaini, affiché sous forme d’image." hidden>
-    </section>
+  <main class="resume">
+    <img class="resume-image" src="cv-image.png?v=1675b04" alt="CV de Youssef El Hssaini, présenté sous forme d'image." draggable="false">
   </main>
+  <dialog class="dialog" id="login-dialog" aria-labelledby="login-title">
+    <div class="dialog-content">
+      <div class="dialog-header">
+        <div>
+          <p class="eyebrow">Demande de CV</p>
+          <h1 id="login-title">Connexion</h1>
+        </div>
+        <button class="close-button" id="close-login" type="button" aria-label="Fermer">×</button>
+      </div>
+      <p class="intro">Connectez-vous avec l’adresse e-mail et le mot de passe qui vous ont été attribués.</p>
+      <form class="login-form" id="login-form">
+        <label for="email">Adresse e-mail
+          <input id="email" name="email" type="email" autocomplete="username" required>
+        </label>
+        <label for="password">Mot de passe
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="button button-primary" id="login-button" type="submit">Se connecter</button>
+      </form>
+      <p class="status" id="status" role="status" aria-live="polite"></p>
+      <p class="public-note">Le CV reste affiché publiquement sur cette page ; cette connexion ne protège pas son image.</p>
+    </div>
+  </dialog>
   <script src="supabase-config.js"></script>
   <script>
     const config = window.CV_SUPABASE_CONFIG;
+    const dialog = document.getElementById("login-dialog");
+    const openButton = document.getElementById("open-login");
+    const closeButton = document.getElementById("close-login");
     const loginForm = document.getElementById("login-form");
     const loginButton = document.getElementById("login-button");
-    const logoutButton = document.getElementById("logout-button");
-    const cvPanel = document.getElementById("cv-panel");
-    const cvImage = document.getElementById("cv-image");
     const status = document.getElementById("status");
     let accessToken = null;
-    let imageUrl = null;
 
     function setStatus(message, kind) {
       status.textContent = message;
       status.dataset.kind = kind || "";
-    }
-
-    function getErrorMessage(response, body) {
-      return body.msg || body.error_description || body.message || body.error || `Erreur HTTP ${response.status}`;
     }
 
     async function readResponseBody(response) {
@@ -113,27 +125,30 @@
       }
     }
 
-    function clearLocalSession() {
-      accessToken = null;
-      cvImage.hidden = true;
-      cvImage.removeAttribute("src");
-      if (imageUrl) URL.revokeObjectURL(imageUrl);
-      imageUrl = null;
-      cvPanel.hidden = true;
-      loginForm.hidden = false;
-      loginForm.reset();
+    function getErrorMessage(response, body) {
+      return body.msg || body.error_description || body.message || body.error || `Erreur HTTP ${response.status}`;
     }
 
     const projectUrl = typeof config?.url === "string" ? config.url.trim().replace(/\/+$/, "") : "";
     const anonKey = typeof config?.anonKey === "string" ? config.anonKey.trim() : "";
-    const bucket = typeof config?.bucket === "string" ? config.bucket.trim() : "";
-    const objectPath = typeof config?.objectPath === "string" ? config.objectPath.trim() : "";
-    const configReady = projectUrl.startsWith("https://") && anonKey.length > 0 && bucket.length > 0 && objectPath.length > 0;
+    const configReady = projectUrl.startsWith("https://") && anonKey.length > 0;
 
-    if (!configReady) {
-      loginButton.disabled = true;
-      setStatus("L’accès sécurisé n’est pas encore configuré. Le propriétaire du site doit terminer la configuration Supabase.", "error");
-    }
+    openButton.addEventListener("click", function () {
+      dialog.showModal();
+      document.getElementById("email").focus();
+      if (!configReady) {
+        loginButton.disabled = true;
+        setStatus("La connexion Supabase n’est pas encore configurée.", "error");
+      }
+    });
+
+    closeButton.addEventListener("click", function () {
+      dialog.close();
+    });
+
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) dialog.close();
+    });
 
     loginForm.addEventListener("submit", async function (event) {
       event.preventDefault();
@@ -147,7 +162,7 @@
       const formData = new FormData(loginForm);
 
       try {
-        const loginResponse = await fetch(`${projectUrl}/auth/v1/token?grant_type=password`, {
+        const response = await fetch(`${projectUrl}/auth/v1/token?grant_type=password`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -158,61 +173,19 @@
             password: formData.get("password")
           })
         });
-        const session = await readResponseBody(loginResponse);
-        if (!loginResponse.ok) throw new Error(getErrorMessage(loginResponse, session));
-        if (typeof session.access_token !== "string") throw new Error("Réponse de connexion invalide.");
+        const body = await readResponseBody(response);
+        if (!response.ok) throw new Error(getErrorMessage(response, body));
+        if (typeof body.access_token !== "string") throw new Error("Réponse de connexion invalide.");
 
-        accessToken = session.access_token;
-        loginForm.hidden = true;
-        cvPanel.hidden = false;
-        setStatus("Connexion réussie. Chargement du CV…", "");
-
-        const encodedPath = objectPath.split("/").map(encodeURIComponent).join("/");
-        const fileResponse = await fetch(`${projectUrl}/storage/v1/object/authenticated/${encodeURIComponent(bucket)}/${encodedPath}`, {
-          headers: {
-            apikey: anonKey,
-            Authorization: `Bearer ${accessToken}`
-          }
-        });
-        if (!fileResponse.ok) {
-          const fileError = await readResponseBody(fileResponse);
-          throw new Error(getErrorMessage(fileResponse, fileError));
-        }
-
-        imageUrl = URL.createObjectURL(await fileResponse.blob());
-        cvImage.src = imageUrl;
-        cvImage.hidden = false;
-        setStatus("CV chargé. Vous pouvez vous déconnecter après consultation.", "success");
+        accessToken = body.access_token;
+        loginForm.reset();
+        setStatus("Connexion réussie. Le CV reste consultable sur cette page.", "success");
       } catch (error) {
         const message = error instanceof Error ? error.message : "Erreur inconnue.";
-        setStatus(`Impossible d’ouvrir le CV : ${message}`, "error");
+        setStatus(`Connexion impossible : ${message}`, "error");
       } finally {
         loginButton.disabled = false;
       }
-    });
-
-    logoutButton.addEventListener("click", async function () {
-      let logoutError = "";
-      if (accessToken && configReady) {
-        try {
-          const response = await fetch(`${projectUrl}/auth/v1/logout`, {
-            method: "POST",
-            headers: {
-              apikey: anonKey,
-              Authorization: `Bearer ${accessToken}`
-            }
-          });
-          if (!response.ok) {
-            const body = await readResponseBody(response);
-            logoutError = getErrorMessage(response, body);
-          }
-        } catch (error) {
-          logoutError = error instanceof Error ? error.message : "Erreur réseau inconnue.";
-        }
-      }
-
-      clearLocalSession();
-      setStatus(logoutError ? `Session locale fermée, mais la déconnexion serveur a échoué : ${logoutError}` : "Vous êtes déconnecté.", logoutError ? "error" : "success");
     });
   </script>
 </body>
