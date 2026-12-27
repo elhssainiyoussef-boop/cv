@@ -85,10 +85,10 @@
         </div>
         <button class="close-button" id="close-login" type="button" aria-label="Fermer">×</button>
       </div>
-      <p class="intro">Connectez-vous avec l’adresse e-mail et le mot de passe qui vous ont été attribués.</p>
+      <p class="intro">Saisissez les identifiants du compte de démonstration pour afficher le bouton de téléchargement.</p>
       <form class="login-form" id="login-form">
-        <label for="email">Adresse e-mail
-          <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="login">Identifiant
+          <input id="login" name="login" type="text" autocomplete="username" required>
         </label>
         <label for="password">Mot de passe
           <input id="password" name="password" type="password" autocomplete="current-password" required>
@@ -96,50 +96,27 @@
         <button class="button button-primary" id="login-button" type="submit">Se connecter</button>
       </form>
       <p class="status" id="status" role="status" aria-live="polite"></p>
+      <a class="button button-primary" id="download-link" href="cv-image.png?v=1675b04" download="CV-Youssef-El-Hssaini.png" hidden>Télécharger le CV</a>
+      <p class="public-note">Compte de test uniquement : identifiant <strong>admin</strong>, mot de passe <strong>admin</strong>.</p>
       <p class="public-note">Le CV reste affiché publiquement sur cette page ; cette connexion ne protège pas son image.</p>
     </div>
   </dialog>
-  <script src="supabase-config.js"></script>
   <script>
-    const config = window.CV_SUPABASE_CONFIG;
     const dialog = document.getElementById("login-dialog");
     const openButton = document.getElementById("open-login");
     const closeButton = document.getElementById("close-login");
     const loginForm = document.getElementById("login-form");
-    const loginButton = document.getElementById("login-button");
+    const downloadLink = document.getElementById("download-link");
     const status = document.getElementById("status");
-    let accessToken = null;
 
     function setStatus(message, kind) {
       status.textContent = message;
       status.dataset.kind = kind || "";
     }
 
-    async function readResponseBody(response) {
-      const text = await response.text();
-      if (!text) return {};
-      try {
-        return JSON.parse(text);
-      } catch {
-        return { message: text };
-      }
-    }
-
-    function getErrorMessage(response, body) {
-      return body.msg || body.error_description || body.message || body.error || `Erreur HTTP ${response.status}`;
-    }
-
-    const projectUrl = typeof config?.url === "string" ? config.url.trim().replace(/\/+$/, "") : "";
-    const anonKey = typeof config?.anonKey === "string" ? config.anonKey.trim() : "";
-    const configReady = projectUrl.startsWith("https://") && anonKey.length > 0;
-
     openButton.addEventListener("click", function () {
       dialog.showModal();
-      document.getElementById("email").focus();
-      if (!configReady) {
-        loginButton.disabled = true;
-        setStatus("La connexion Supabase n’est pas encore configurée.", "error");
-      }
+      document.getElementById("login").focus();
     });
 
     closeButton.addEventListener("click", function () {
@@ -150,41 +127,15 @@
       if (event.target === dialog) dialog.close();
     });
 
-    loginForm.addEventListener("submit", async function (event) {
+    loginForm.addEventListener("submit", function (event) {
       event.preventDefault();
-      if (!configReady) {
-        setStatus("Configuration Supabase manquante.", "error");
-        return;
-      }
-
-      loginButton.disabled = true;
-      setStatus("Connexion en cours…", "");
       const formData = new FormData(loginForm);
-
-      try {
-        const response = await fetch(`${projectUrl}/auth/v1/token?grant_type=password`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            apikey: anonKey
-          },
-          body: JSON.stringify({
-            email: formData.get("email"),
-            password: formData.get("password")
-          })
-        });
-        const body = await readResponseBody(response);
-        if (!response.ok) throw new Error(getErrorMessage(response, body));
-        if (typeof body.access_token !== "string") throw new Error("Réponse de connexion invalide.");
-
-        accessToken = body.access_token;
-        loginForm.reset();
-        setStatus("Connexion réussie. Le CV reste consultable sur cette page.", "success");
-      } catch (error) {
-        const message = error instanceof Error ? error.message : "Erreur inconnue.";
-        setStatus(`Connexion impossible : ${message}`, "error");
-      } finally {
-        loginButton.disabled = false;
+      const isDemoLogin = formData.get("login") === "admin" && formData.get("password") === "admin";
+      downloadLink.hidden = !isDemoLogin;
+      if (isDemoLogin) {
+        setStatus("Connexion de démonstration réussie. Le bouton de téléchargement est disponible.", "success");
+      } else {
+        setStatus("Identifiant ou mot de passe incorrect.", "error");
       }
     });
   </script>
